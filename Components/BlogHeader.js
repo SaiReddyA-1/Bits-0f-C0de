@@ -1,10 +1,11 @@
 import { AiOutlineArrowRight } from "react-icons/ai";
 import Link from "next/link";
+import { slugify } from "../Lib/Slug";
 
 function BlogHeader({ data, content, readTime }) {
   return (
     <Link
-      href={`/blogs/${String(data.Title.split(" ").join("-").toLowerCase())}`}
+      href={`/blogs/${slugify(data.Title)}`}
     >
       <div className="cursor-pointer group px-6 py-6 md:px-10 md:w-1/3 flex flex-col items-start rounded transform">
         <span className="inline-block py-1 px-2 rounded bg-gray-100 dark:bg-indigo-900 text-indigo-700 dark:text-gray-200 text-sm font-medium tracking-widest">

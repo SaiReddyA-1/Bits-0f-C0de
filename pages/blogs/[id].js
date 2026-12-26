@@ -9,6 +9,7 @@ import Comments from "../../Components/Comments";
 import { SWRConfig } from "swr";
 import { remarkHeadingId } from "remark-custom-heading-id";
 import { getHeadings } from "../../Lib/GetHeadings";
+import { slugify } from "../../Lib/Slug";
 import LikeBtn from "../../Components/LikeBtn";
 
 export const getStaticPaths = () => {
@@ -16,7 +17,7 @@ export const getStaticPaths = () => {
   return {
     paths: allBlogs.map((blog) => ({
       params: {
-        id: String(blog.data.Title.split(" ").join("-").toLowerCase()),
+        id: slugify(blog.data.Title),
       },
     })),
     fallback: false,
@@ -30,7 +31,7 @@ export const getStaticProps = async (context) => {
 
   const page = allBlogs.find(
     (blog) =>
-      String(blog.data.Title.split(" ").join("-").toLowerCase()) === params.id
+      slugify(blog.data.Title) === params.id
   );
 
   const { data, content } = page;

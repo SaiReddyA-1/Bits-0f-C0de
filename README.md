@@ -70,3 +70,13 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 ## Usage Instructions
 
 To write your own blogs create a markdown file in `_content` folder with the specified format.
+
+## Tests
+
+```
+npm test
+```
+
+Uses the built-in `node:test` runner (Node 20.19+ or 22). The suite covers the heading extractor used for the table of contents, the cached content loader, the front matter of every post in `_content`, and the slug function that turns a post title into its URL. CI runs the tests and a production build on every push.
+
+Post titles become URL segments through `Lib/Slug.js`, which drops characters that are not valid in file names, so the static export works on Windows as well as Linux.

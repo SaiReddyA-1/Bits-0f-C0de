@@ -1,4 +1,5 @@
 import { FaTwitter } from "react-icons/fa";
+import { slugify } from "../Lib/Slug";
 
 function BlogShare({ data }) {
   return (
@@ -13,9 +14,7 @@ function BlogShare({ data }) {
             href={`https://twitter.com/intent/tweet?text=${
               data.Title
             } by @Sai Reddy A
-            &url=https://saireddyblogs.vercel.app/${String(
-              data.Title.split(" ").join("-").toLowerCase()
-            )}
+            &url=https://saireddyblogs.vercel.app/blogs/${slugify(data.Title)}
             &hashtags=${data.Tags.split(" ")}`}
           >
             Tweet
